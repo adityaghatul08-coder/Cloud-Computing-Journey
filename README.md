@@ -1,1 +1,1 @@
-# Cloud and DevOps Journey 
+# Cloud Computing Journey 
