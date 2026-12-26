@@ -83,3 +83,7 @@ The website is accessible through `http://localhost` and returns an HTTP 200 OK 
 - Reverse proxy
 - Docker deployment
 - AWS EC2 deployment
+
+## Website Output
+
+![NGINX Website](nginx.png)
