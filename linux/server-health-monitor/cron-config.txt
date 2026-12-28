@@ -1,0 +1,1 @@
+*/5 * * * * /bin/bash /home/aditya/Cloud-Computing-Journey/linux/server-health-monitor/alert.sh >> /home/aditya/Cloud-Computing-Journey/linux/server-health-monitor/logs/monitor.log 2>&1
