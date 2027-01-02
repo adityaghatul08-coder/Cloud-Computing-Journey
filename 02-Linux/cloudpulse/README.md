@@ -12,12 +12,14 @@ CloudPulse is a Linux-based monitoring and service recovery project. It monitors
 - Incident reports
 
 ### Resource Monitoring
-- CPU usage monitoring
-- RAM usage monitoring
-- Disk usage monitoring
-- Python-based resource monitoring using psutil
+- CPU, RAM and disk usage monitoring
+- Bash and Python monitoring implementations
+- Continuous Python resource monitoring
 - Configurable WARNING and CRITICAL thresholds
-- Timestamped alert logging
+- Configurable monitoring interval
+- Duplicate alert suppression
+- Recovery notifications when resource usage returns to normal
+- Timestamped monitoring and alert logs
 
 ## Requirements
 
@@ -60,19 +62,25 @@ Install dependencies:
 python -m pip install -r requirements.txt
 ```
 
-Run the Python resource monitor:
+Start continuous monitoring:
 
 ```bash
-python resource-monitor.py
+python -u resource-monitor.py
 ```
 
-The monitor collects CPU, RAM, and disk usage and checks them against the configured thresholds.
+The Python monitor:
+- Collects CPU, RAM and disk usage.
+- Checks resource usage against configured thresholds.
+- Runs continuously at the configured interval.
+- Logs resource metrics and alerts.
+- Suppresses repeated alerts while severity remains unchanged.
+- Reports when a resource returns to normal.
+
+Press `Ctrl+C` to stop monitoring.
 
 ## Alert Configuration
 
-Edit `python-alert-config.conf` to configure warning and critical thresholds.
-
-Example:
+Edit `python-alert-config.conf` to configure thresholds and the monitoring interval.
 
 ```ini
 [CPU]
@@ -86,12 +94,17 @@ CRITICAL=90
 [DISK]
 WARNING=80
 CRITICAL=90
+
+[MONITOR]
+INTERVAL=10
 ```
+
+`INTERVAL` specifies the monitoring interval in seconds.
 
 Alerts are recorded in:
 
 - `logs/python-resource-monitor.log` – Resource monitoring history.
-- `logs/python-alerts.log` – WARNING and CRITICAL alerts.
+- `logs/python-alerts.log` – WARNING, CRITICAL and recovery events.
 
 ## Bash Service Recovery
 
@@ -132,3 +145,4 @@ systemctl is-active nginx
 - `logs/recovery.log` – Recovery event history.
 - `logs/` – Resource monitoring and alert logs.
 - `reports/` – Timestamped recovery reports.
+
